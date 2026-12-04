@@ -33,11 +33,11 @@ source .venv/bin/activate
 pip install -r requirements.txt
 playwright install chromium
 
-cp school-monitor.conf.example .school-monitor.conf
-chmod 600 .school-monitor.conf
+cp school-monitor.conf.example school-monitor.conf
+chmod 600 school-monitor.conf
 ```
 
-Edit `.school-monitor.conf` with your own values. Never commit this file or share its contents.
+Edit `school-monitor.conf` with your own values. Never commit this file or share its contents.
 
 ## Configuration
 
@@ -84,7 +84,7 @@ journalctl --user -u school-monitor.service
 ## Privacy and security
 
 - Use only your own account and information you are authorized to access.
-- Keep `.school-monitor.conf` readable only by its owner (`chmod 600`).
+- Keep `school-monitor.conf` readable only by its owner (`chmod 600`).
 - Do not commit credentials, Telegram tokens, browser profiles, logs, or attendance exports.
 - Avoid logging passwords, session cookies, or unnecessary personal information.
 

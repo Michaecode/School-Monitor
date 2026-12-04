@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from datetime import date
+from html import escape
 
 
 @dataclass(frozen=True)
@@ -27,7 +28,8 @@ def format_weekly_report(absences: list[Absence], week_start: date, week_end: da
         details = f" — {item.hours}" if item.hours else ""
         status = f" ({item.status})" if item.status else ""
         lines.append(
-            f"\n• {item.day:%A %d/%m}: {item.description}{details}{status}"
+            f"\n• {item.day:%A %d/%m}: {escape(item.description)}"
+            f"{escape(details)}{escape(status)}"
         )
 
     return "".join(lines)

@@ -18,9 +18,9 @@ def configure_logging() -> None:
 
 def current_school_week(timezone_name: str) -> tuple[date, date]:
     today = datetime.now(ZoneInfo(timezone_name)).date()
-    # Monday-Friday of the current week.
+    # Monday-Saturday of the current week.
     monday = today - timedelta(days=today.weekday())
-    return monday, monday + timedelta(days=4)
+    return monday, monday + timedelta(days=5)
 
 
 async def main() -> None:

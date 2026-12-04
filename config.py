@@ -4,7 +4,7 @@ from configparser import ConfigParser
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-CONFIG_FILE = BASE_DIR / ".school-monitor.conf"
+CONFIG_FILE = BASE_DIR / "school-monitor.conf"
 
 
 class ConfigurationError(RuntimeError):
@@ -15,7 +15,7 @@ def load_config() -> ConfigParser:
     if not CONFIG_FILE.is_file():
         raise ConfigurationError(
             f"Configuration file not found: {CONFIG_FILE}. "
-            "Copy school-monitor.conf.example to .school-monitor.conf."
+            "Copy school-monitor.conf.example to school-monitor.conf."
         )
 
     parser = ConfigParser()
